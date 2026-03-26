@@ -1,0 +1,165 @@
+import React, { useContext, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useGamification } from '../../context/GamificationContext';
+
+const DashboardPage = () => {
+  const { userData } = useGamification();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Update streak on mount
+    // In a real app, we might want to do this less frequently
+    // For now, we'll just rely on the context's updateStreak being called elsewhere
+  }, []);
+
+  const handleLessonClick = (lesson) => {
+    navigate(`/learn?language=${lesson.language.toLowerCase()}&lesson=${lesson.id}`);
+  };
+
+  // Mock recommended lessons based on user progress
+  const recommendedLessons = [
+    { id: 101, title: 'Functions in Python', language: 'Python', level: 'Beginner', xp: 150 },
+    { id: 102, title: 'Loops in Java', language: 'Java', level: 'Beginner', xp: 150 },
+    { id: 103, title: 'Basic HTML Forms', language: 'Web Development', level: 'Beginner', xp: 150 },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            Dashboard
+          </h2>
+          <p className="text-lg text-gray-600">
+            Track your progress, maintain your streak, and see what's next.
+          </p>
+        </div>
+        
+        {/* Stats Overview */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+          <div className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">Level</p>
+                <p className="text-2xl font-bold text-gray-900">{userData.level}</p>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">XP Points</p>
+                <p className="text-2xl font-bold text-gray-900">{userData.xp}</p>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">Streak</p>
+                <p className="text-2xl font-bold text-gray-900">{userData.streak} days</p>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">Rank</p>
+                <p className="text-2xl font-bold text-gray-900">#{Math.max(1, 10 - userData.level)}</p>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Progress Section */}
+        <div className="mb-8">
+          <h3 className="text-lg font-medium text-gray-900 mb-4">Learning Progress</h3>
+          <div className="bg-white rounded-xl shadow-sm border border-blue-100/50">
+            <div className="px-4 py-5 sm:px-6">
+              <div className="flex justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-500">
+                    Lessons Completed
+                  </p>
+                  <p className="text-lg font-semibold text-gray-900">
+                    {userData.completedLessons.length}
+                  </p>
+                </div>
+                <div className="flex-1 mt-2 sm:mt-0 sm:ml-6">
+                  <div className="h-2.5 w-full bg-gray-200 rounded-full">
+                    <div className="h-2.5 w-[60%] bg-blue-600 rounded-full" role="img" aria-label="Progress bar"></div>
+                  </div>
+                  <p className="mt-1 text-sm text-gray-500">
+                    {userData.completedLessons.length >= 10 ? '100%' : `${userData.completedLessons.length * 10}%`} Complete
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Recent Activity - simplified */}
+        <div className="mb-8">
+          <h3 className="text-lg font-medium text-gray-900 mb-4">Recent Badges Earned</h3>
+          <div className="space-y-4">
+            {userData.badges.map((badge, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-gray-700">
+                      {badge.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase())}
+                    </p>
+                    <p className="text-xs text-gray-500">Badge earned</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
+                      <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {userData.badges.length === 0 && (
+              <div className="text-center py-8">
+                <p className="text-gray-500">No badges earned yet. Keep learning to unlock achievements!</p>
+              </div>
+            )}
+          </div>
+        </div>
+        
+        {/* Recommended Lessons */}
+        <div className="mb-8">
+          <h3 className="text-lg font-medium text-gray-900 mb-4">Recommended Next Lessons</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {recommendedLessons.map(lesson => (
+              <div 
+                key={lesson.id} 
+                onClick={() => handleLessonClick(lesson)}
+                className="bg-white rounded-xl shadow-sm border border-blue-100/50 p-4 cursor-pointer hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-center justify-
